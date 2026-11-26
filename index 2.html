@@ -1,0 +1,773 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEDEX</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--olive:#66733a;
+--darkolive:#394522;
+--red:#a92e32;
+--cream:#f7f3e9;
+--dark:#25271f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--cream);
+color:var(--dark);
+}
+
+h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+
+.navbar{
+background:var(--darkolive);
+padding:14px 25px;
+border-radius:0 0 35px 35px;
+box-shadow:0 5px 20px #0002;
+}
+
+.brand{
+font-family:'Playfair Display',serif;
+font-size:28px;
+font-weight:bold;
+color:white!important;
+}
+
+.brand span{color:#e7b6a0;}
+
+.navbar-nav .nav-link{
+color:white!important;
+margin:4px;
+padding:10px 18px!important;
+border:1px solid #ffffff40;
+border-radius:25px 5px 25px 5px;
+transition:.3s;
+font-weight:600;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active{
+background:var(--red);
+border-radius:5px 25px 5px 25px;
+}
+
+.page{display:none;}
+.page.active{display:block;animation:fadePage .45s ease;}
+
+@keyframes fadePage{
+from{opacity:0;transform:translateY(12px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.hero .carousel-item{height:620px;position:relative;}
+
+.hero img{
+height:100%;
+width:100%;
+object-fit:cover;
+filter:brightness(.55);
+}
+
+.hero-caption{
+position:absolute;
+top:50%;
+left:10%;
+transform:translateY(-50%);
+color:white;
+max-width:700px;
+}
+
+.hero-caption h1{font-size:clamp(40px,6vw,75px);}
+
+.hero-caption p{font-size:19px;}
+
+.main-btn{
+background:var(--red);
+color:white;
+padding:13px 28px;
+border:0;
+border-radius:30px 5px 30px 5px;
+text-decoration:none;
+display:inline-block;
+font-weight:bold;
+transition:.3s;
+}
+
+.main-btn:hover{
+background:var(--olive);
+color:white;
+transform:translateY(-4px);
+}
+
+.section-title{text-align:center;margin-bottom:40px;}
+.section-title h2{font-size:42px;color:var(--darkolive);}
+.section-title span{color:var(--red);}
+
+.category-card{
+background:white;
+padding:20px;
+border-radius:15px 60px 15px 60px;
+text-align:center;
+height:100%;
+box-shadow:0 8px 25px #0001;
+transition:.4s;
+}
+
+.category-card:hover{transform:translateY(-10px);}
+
+.category-card img{
+width:190px;
+height:190px;
+object-fit:cover;
+border-radius:50%;
+border:7px solid #e9ebd9;
+}
+
+.category-card h4{margin-top:18px;color:var(--red);}
+
+.product-card{
+background:white;
+border-radius:20px 5px 20px 5px;
+overflow:hidden;
+height:100%;
+box-shadow:0 5px 20px #0001;
+transition:.4s;
+}
+
+.product-card:hover{transform:translateY(-9px);}
+
+.product-card img{
+width:100%;
+height:240px;
+object-fit:cover;
+clip-path:ellipse(90% 100% at 50% 0%);
+}
+
+.product-content{padding:20px;}
+.product-content h4{color:var(--darkolive);}
+.price{color:var(--red);font-size:20px;font-weight:bold;}
+
+.gallery-img{
+width:100%;
+height:270px;
+object-fit:cover;
+transition:.4s;
+border:5px solid white;
+box-shadow:0 5px 15px #0002;
+}
+
+.gallery-img:hover{transform:scale(1.04);}
+.shape-circle{border-radius:50%;}
+.shape-oval{border-radius:50% 50% 10% 10%;}
+.shape-round{border-radius:25px 5px 25px 5px;}
+.shape-arch{border-radius:150px 150px 10px 10px;}
+.shape-hex{clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);}
+
+.about-box{
+background:var(--darkolive);
+color:white;
+padding:40px;
+border-radius:70px 10px 70px 10px;
+}
+
+.about-box h2,.about-box h3{color:#e6c3a5;}
+
+.stats{
+background:var(--red);
+color:white;
+padding:35px 15px;
+text-align:center;
+border-radius:30px 5px 30px 5px;
+}
+
+.stats h2{font-size:42px;color:white;}
+
+.feature-box{
+background:white;
+padding:25px;
+text-align:center;
+border-bottom:5px solid var(--red);
+border-radius:5px 40px 5px 40px;
+height:100%;
+}
+
+.feature-box .symbol{font-size:38px;color:var(--olive);}
+
+.table thead th{
+background:var(--darkolive);
+color:white;
+padding:16px;
+}
+
+.table tbody td{padding:15px;vertical-align:middle;}
+.table tbody tr:hover{background:#e9eadb;}
+
+.contact-box{
+background:white;
+padding:30px;
+border-radius:10px 50px 10px 50px;
+height:100%;
+}
+
+.form-control,.form-select{
+padding:12px;
+border-radius:10px;
+}
+
+.map iframe{
+width:100%;
+height:350px;
+border:0;
+border-radius:30px 5px 30px 5px;
+}
+
+.page-banner{
+background:linear-gradient(120deg,#394522e8,#a92e32d9),
+url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1500') center/cover;
+padding:100px 20px;
+color:white;
+text-align:center;
+}
+
+.page-banner h1{font-size:55px;}
+
+footer{
+background:var(--darkolive);
+color:white;
+padding:55px 20px 20px;
+margin-top:60px;
+}
+
+footer h3,footer h5{color:#e6c3a5;}
+
+footer a{
+color:white;
+text-decoration:none;
+display:block;
+margin:10px 0;
+}
+
+footer a:hover{color:#e6c3a5;}
+
+.footer-bottom{
+border-top:1px solid #ffffff35;
+margin-top:30px;
+padding-top:20px;
+text-align:center;
+}
+
+@media(max-width:768px){
+.hero .carousel-item{height:520px;}
+.hero-caption{left:7%;right:7%;}
+.hero-caption h1{font-size:43px;}
+.section-title h2{font-size:32px;}
+.navbar{border-radius:0 0 20px 20px;}
+.page-banner h1{font-size:40px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+
+<a class="navbar-brand brand" href="#home" onclick="showPage('home');return false;">
+OLIVE <span>TILES.</span>
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" data-page="home" href="#home" onclick="showPage('home');return false;">Home</a></li>
+<li class="nav-item"><a class="nav-link" data-page="products" href="#products" onclick="showPage('products');return false;">Products</a></li>
+<li class="nav-item"><a class="nav-link" data-page="collections" href="#collections" onclick="showPage('collections');return false;">Collections</a></li>
+<li class="nav-item"><a class="nav-link" data-page="gallery" href="#gallery" onclick="showPage('gallery');return false;">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" data-page="about" href="#about" onclick="showPage('about');return false;">About</a></li>
+<li class="nav-item"><a class="nav-link" data-page="contact" href="#contact" onclick="showPage('contact');return false;">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page">
+
+<section class="hero">
+<div id="heroSlider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3500">
+
+<div class="carousel-indicators">
+<button data-bs-target="#heroSlider" data-bs-slide-to="0" class="active"></button>
+<button data-bs-target="#heroSlider" data-bs-slide-to="1"></button>
+<button data-bs-target="#heroSlider" data-bs-slide-to="2"></button>
+</div>
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600" alt="Luxury interior">
+<div class="hero-caption">
+<h1>Transform Your Space With Beautiful Tiles</h1>
+<p>Discover elegant flooring, wall tiles and premium designs for your dream home.</p>
+<a href="#products" onclick="showPage('products');return false;" class="main-btn">Explore Products →</a>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600" alt="Modern interior">
+<div class="hero-caption">
+<h1>Luxury Begins From The Floor</h1>
+<p>Modern designs, premium materials and timeless elegance.</p>
+<a href="#collections" onclick="showPage('collections');return false;" class="main-btn">View Collections →</a>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600" alt="Beautiful room">
+<div class="hero-caption">
+<h1>Design Your Dream Home</h1>
+<p>Find the perfect tiles for every space.</p>
+<a href="#gallery" onclick="showPage('gallery');return false;" class="main-btn">View Gallery →</a>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" data-bs-target="#heroSlider" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+<button class="carousel-control-next" data-bs-target="#heroSlider" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+
+</div>
+</section>
+
+<section class="container py-5">
+<div class="section-title" data-aos="fade-up">
+<h2>Welcome To <span>FEDEX</span></h2>
+<p>Where quality meets creativity and every tile tells a story.</p>
+</div>
+
+<div class="row align-items-center g-4">
+<div class="col-lg-6" data-aos="fade-right">
+<img class="gallery-img shape-arch" style="height:420px" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900" alt="Modern tile interior">
+</div>
+<div class="col-lg-6" data-aos="fade-left">
+<h2>Beautiful Spaces Start Here</h2>
+<p>At FEDEX, we bring together modern aesthetics, exceptional durability and beautiful craftsmanship.</p>
+<p>Explore marble finishes, natural stone textures and modern tile collections for your home and commercial projects.</p>
+<a href="#about" onclick="showPage('about');return false;" class="main-btn">Discover More</a>
+</div>
+</div>
+</section>
+
+<section class="py-5" style="background:#e9eadb">
+<div class="container">
+<div class="section-title">
+<h2>Our <span>Categories</span></h2>
+<p>Choose your favourite tile style.</p>
+</div>
+
+<div class="row g-4">
+<div class="col-md-4" data-aos="zoom-in">
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500" alt="Floor tiles">
+<h4>Floor Tiles</h4><p>Beautiful and durable flooring solutions.</p>
+</div>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=500" alt="Wall tiles">
+<h4>Wall Tiles</h4><p>Creative wall designs for every room.</p>
+</div>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" alt="Outdoor tiles">
+<h4>Outdoor Tiles</h4><p>Strong and stylish outdoor surfaces.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="container py-5">
+<div class="section-title">
+<h2>Featured <span>Products</span></h2>
+</div>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700" alt="Marble tile">
+<div class="product-content"><h4>Royal Marble</h4><p>Elegant white marble finish.</p><div class="price">₹85 / sq.ft.</div></div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700" alt="Wooden tile">
+<div class="product-content"><h4>Wooden Texture</h4><p>Natural wooden appearance.</p><div class="price">₹75 / sq.ft.</div></div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700" alt="Glossy tile">
+<div class="product-content"><h4>Premium Glossy</h4><p>Glossy finish for modern spaces.</p><div class="price">₹95 / sq.ft.</div></div>
+</div>
+</div>
+</div>
+
+<div class="text-center mt-4">
+<a href="#products" onclick="showPage('products');return false;" class="main-btn">View All Products</a>
+</div>
+</section>
+
+<section class="container py-4">
+<div class="row g-3">
+<div class="col-md-3 col-6"><div class="stats"><h2>500+</h2><p>Tile Designs</p></div></div>
+<div class="col-md-3 col-6"><div class="stats"><h2>15+</h2><p>Collections</p></div></div>
+<div class="col-md-3 col-6"><div class="stats"><h2>1000+</h2><p>Happy Customers</p></div></div>
+<div class="col-md-3 col-6"><div class="stats"><h2>10+</h2><p>Years Experience</p></div></div>
+</div>
+</section>
+
+<section class="container py-5">
+<div class="section-title"><h2>Why Choose <span>Us?</span></h2></div>
+<div class="row g-4">
+<div class="col-md-3"><div class="feature-box"><div class="symbol">✦</div><h4>Premium Quality</h4><p>Carefully selected materials.</p></div></div>
+<div class="col-md-3"><div class="feature-box"><div class="symbol">◇</div><h4>Modern Designs</h4><p>Stylish collections for every interior.</p></div></div>
+<div class="col-md-3"><div class="feature-box"><div class="symbol">♧</div><h4>Affordable Prices</h4><p>Quality products at competitive prices.</p></div></div>
+<div class="col-md-3"><div class="feature-box"><div class="symbol">✓</div><h4>Expert Support</h4><p>Helpful tile selection guidance.</p></div></div>
+</div>
+</section>
+
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div id="products" class="page">
+<div class="page-banner"><h1>Our Products</h1><p>Explore premium tile designs and beautiful finishes.</p></div>
+
+<section class="container py-5">
+<div class="section-title"><h2>Premium <span>Tile Products</span></h2></div>
+
+<div class="row g-4">
+<div class="col-md-4"><div class="product-card"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700" alt="Italian marble"><div class="product-content"><h4>Italian Marble</h4><p>Luxury marble texture tiles.</p><span class="price">₹120 / sq.ft.</span></div></div></div>
+<div class="col-md-4"><div class="product-card"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700" alt="Ceramic tiles"><div class="product-content"><h4>Ceramic Tiles</h4><p>Easy maintenance and beautiful finish.</p><span class="price">₹55 / sq.ft.</span></div></div></div>
+<div class="col-md-4"><div class="product-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700" alt="Outdoor tiles"><div class="product-content"><h4>Outdoor Tiles</h4><p>Durable tiles for outdoor spaces.</p><span class="price">₹80 / sq.ft.</span></div></div></div>
+<div class="col-md-4"><div class="product-card"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700" alt="Glossy tiles"><div class="product-content"><h4>Glossy Tiles</h4><p>Shiny and luxurious finish.</p><span class="price">₹95 / sq.ft.</span></div></div></div>
+<div class="col-md-4"><div class="product-card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700" alt="Wooden tiles"><div class="product-content"><h4>Wooden Tiles</h4><p>Natural wood-inspired appearance.</p><span class="price">₹75 / sq.ft.</span></div></div></div>
+<div class="col-md-4"><div class="product-card"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700" alt="Bathroom tiles"><div class="product-content"><h4>Bathroom Tiles</h4><p>Beautiful bathroom tile designs.</p><span class="price">₹65 / sq.ft.</span></div></div></div>
+</div>
+</section>
+
+<section class="container pb-5">
+<div class="section-title"><h2>Product <span>Price List</span></h2></div>
+<div class="table-responsive">
+<table class="table table-bordered table-striped text-center">
+<thead><tr><th>Product Name</th><th>Material</th><th>Size</th><th>Finish</th><th>Price / Sq.ft.</th></tr></thead>
+<tbody>
+<tr><td>Italian Marble</td><td>Vitrified</td><td>120 x 60 cm</td><td>Glossy</td><td>₹120</td></tr>
+<tr><td>Ceramic Classic</td><td>Ceramic</td><td>60 x 60 cm</td><td>Matte</td><td>₹55</td></tr>
+<tr><td>Wooden Texture</td><td>Vitrified</td><td>120 x 20 cm</td><td>Wood Finish</td><td>₹75</td></tr>
+<tr><td>Royal Gloss</td><td>Porcelain</td><td>80 x 80 cm</td><td>Glossy</td><td>₹95</td></tr>
+<tr><td>Outdoor Stone</td><td>Porcelain</td><td>60 x 60 cm</td><td>Anti-slip</td><td>₹80</td></tr>
+<tr><td>Bathroom Classic</td><td>Ceramic</td><td>30 x 30 cm</td><td>Matte</td><td>₹65</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-muted">* Demo prices. Actual showroom prices may vary.</p>
+</section>
+</div>
+
+<!-- COLLECTIONS PAGE -->
+<div id="collections" class="page">
+<div class="page-banner"><h1>Our Collections</h1><p>Beautiful tile styles for every lifestyle.</p></div>
+
+<section class="container py-5">
+<div class="section-title"><h2>Exclusive <span>Collections</span></h2></div>
+<div class="row g-5">
+
+<div class="col-md-4 text-center" data-aos="fade-up">
+<img class="gallery-img shape-circle" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600" alt="Marble collection">
+<h3 class="mt-3">Marble Collection</h3><p>Timeless luxury and sophistication.</p>
+</div>
+
+<div class="col-md-4 text-center" data-aos="fade-up">
+<img class="gallery-img shape-oval" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600" alt="Wood collection">
+<h3 class="mt-3">Wood Collection</h3><p>Natural warmth and beautiful textures.</p>
+</div>
+
+<div class="col-md-4 text-center" data-aos="fade-up">
+<img class="gallery-img shape-hex" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Modern collection">
+<h3 class="mt-3">Modern Collection</h3><p>Contemporary designs for modern homes.</p>
+</div>
+
+<div class="col-md-4 text-center" data-aos="fade-up">
+<img class="gallery-img shape-arch" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600" alt="Luxury collection">
+<h3 class="mt-3">Luxury Collection</h3><p>Premium looks for premium spaces.</p>
+</div>
+
+<div class="col-md-4 text-center" data-aos="fade-up">
+<img class="gallery-img shape-round" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600" alt="Ceramic collection">
+<h3 class="mt-3">Ceramic Collection</h3><p>Versatile and practical tile solutions.</p>
+</div>
+
+<div class="col-md-4 text-center" data-aos="fade-up">
+<img class="gallery-img shape-circle" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Outdoor collection">
+<h3 class="mt-3">Outdoor Collection</h3><p>Durable outdoor finishes.</p>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="gallery" class="page">
+<div class="page-banner"><h1>Our Gallery</h1><p>Get inspired by beautiful spaces and tile designs.</p></div>
+
+<section class="container py-5">
+<div class="section-title"><h2>Design <span>Inspiration</span></h2></div>
+<div class="row g-4">
+<div class="col-md-4"><img class="gallery-img shape-circle" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700" alt="Living room"></div>
+<div class="col-md-4"><img class="gallery-img shape-arch" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700" alt="Modern house"></div>
+<div class="col-md-4"><img class="gallery-img shape-hex" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700" alt="Modern interior"></div>
+<div class="col-md-4"><img class="gallery-img shape-oval" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700" alt="Interior design"></div>
+<div class="col-md-4"><img class="gallery-img shape-round" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700" alt="House exterior"></div>
+<div class="col-md-4"><img class="gallery-img shape-circle" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700" alt="Room decoration"></div>
+<div class="col-md-6"><img class="gallery-img shape-arch" style="height:350px" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900" alt="Luxury home"></div>
+<div class="col-md-6"><img class="gallery-img shape-round" style="height:350px" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900" alt="Luxury room"></div>
+</div>
+</section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="page">
+<div class="page-banner"><h1>About FEDEX TILES</h1><p>Creating beautiful spaces with quality and creativity.</p></div>
+
+<section class="container py-5">
+<div class="row align-items-center g-5">
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900" class="gallery-img shape-arch" style="height:440px" alt="Interior showroom">
+</div>
+<div class="col-md-6">
+<div class="about-box">
+<h2>Our Story</h2>
+<p>FEDEX Tiles is a premium tile showroom concept focused on bringing elegant tile designs and quality materials to modern homes.</p>
+<p>Our collection combines traditional craftsmanship with modern design ideas.</p>
+<h3>Our Mission</h3>
+<p>To make every home more beautiful with stylish, durable and affordable tile solutions.</p>
+<h3>Our Vision</h3>
+<p>To become a trusted destination for premium tile designs and interior inspiration.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="container pb-5">
+<div class="section-title"><h2>Our <span>Services</span></h2></div>
+<div class="row g-4">
+<div class="col-md-4"><div class="feature-box"><div class="symbol">▦</div><h4>Tile Consultation</h4><p>Get help choosing suitable tiles for your spaces.</p></div></div>
+<div class="col-md-4"><div class="feature-box"><div class="symbol">⌂</div><h4>Interior Guidance</h4><p>Discover beautiful combinations for your interiors.</p></div></div>
+<div class="col-md-4"><div class="feature-box"><div class="symbol">✧</div><h4>Premium Designs</h4><p>Explore modern and classic tile collections.</p></div></div>
+</div>
+</section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page">
+<div class="page-banner"><h1>Contact Us</h1><p>Let's make your dream space beautiful.</p></div>
+
+<section class="container py-5">
+<div class="row g-4">
+<div class="col-md-6">
+<div class="contact-box">
+<h2>Get In Touch</h2>
+<p>Have questions about our tile collections? Send us an enquiry.</p>
+<form onsubmit="sendEnquiry(event)">
+<input type="text" class="form-control mb-3" placeholder="Your Name" required>
+<input type="email" class="form-control mb-3" placeholder="Email Address" required>
+<select class="form-select mb-3" required>
+<option value="">Select Tile Category</option>
+<option>Floor Tiles</option>
+<option>Wall Tiles</option>
+<option>Bathroom Tiles</option>
+<option>Outdoor Tiles</option>
+<option>Marble Tiles</option>
+</select>
+<textarea class="form-control mb-3" rows="5" placeholder="Your Message" required></textarea>
+<button type="submit" class="main-btn">Submit Enquiry</button>
+</form>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="contact-box">
+<h2>Visit Our Showroom</h2>
+<p><strong>Showroom:</strong> Olive Tiles</p>
+<p><strong>Location:</strong> Bengaluru, Karnataka, India</p>
+<p><strong>Email:</strong> info@olivetiles.example</p>
+<p><strong>Working Hours:</strong> Monday – Saturday</p>
+<p><strong>Timing:</strong> 10:00 AM – 8:00 PM</p>
+<hr>
+<h4>Why Visit Us?</h4>
+<p>Explore our tile designs in person and discover the right style for your home.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="container pb-5">
+<div class="section-title"><h2>Find <span>Our Location</span></h2></div>
+<div class="map">
+<iframe src="https://maps.google.com/maps?q=Bengaluru%2C%20Karnataka%2C%20India&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Map of Bengaluru"></iframe>
+</div>
+<p class="text-muted mt-2">Demo map location: Bengaluru, Karnataka. Replace it with your actual showroom location.</p>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-md-4">
+<h3>OLIVE TILES.</h3>
+<p>Bringing elegance, quality and creativity to every space. Explore beautiful tile collections for your dream home.</p>
+</div>
+
+<div class="col-md-2">
+<h5>Quick Links</h5>
+<a href="#home" onclick="showPage('home');return false;">Home</a>
+<a href="#products" onclick="showPage('products');return false;">Products</a>
+<a href="#collections" onclick="showPage('collections');return false;">Collections</a>
+<a href="#gallery" onclick="showPage('gallery');return false;">Gallery</a>
+</div>
+
+<div class="col-md-3">
+<h5>Our Categories</h5>
+<a href="#products" onclick="showPage('products');return false;">Floor Tiles</a>
+<a href="#products" onclick="showPage('products');return false;">Wall Tiles</a>
+<a href="#products" onclick="showPage('products');return false;">Bathroom Tiles</a>
+<a href="#products" onclick="showPage('products');return false;">Outdoor Tiles</a>
+</div>
+
+<div class="col-md-3">
+<h5>Contact Details</h5>
+<p>Bengaluru, Karnataka, India</p>
+<p>info@olivetiles.example</p>
+<p>Monday - Saturday</p>
+<p>10 AM - 8 PM</p>
+</div>
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 FEDEX Tiles. All Rights Reserved.</p>
+<p>Designed with ♥ for beautiful spaces.</p>
+</div>
+</div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+duration:1000,
+once:true,
+offset:80
+});
+
+// MAIN PAGE NAVIGATION
+function showPage(pageId, updateHistory = true) {
+
+    const validPages = [
+        "home",
+        "products",
+        "collections",
+        "gallery",
+        "about",
+        "contact"
+    ];
+
+    if (!validPages.includes(pageId)) {
+        pageId = "home";
+    }
+
+    // Hide every page
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    // Display selected page
+    document.getElementById(pageId).classList.add("active");
+
+    // Update navbar active state
+    document.querySelectorAll(".navbar-nav .nav-link").forEach(function(link) {
+        link.classList.toggle("active", link.dataset.page === pageId);
+    });
+
+    // Update browser address
+    if (updateHistory && location.hash !== "#" + pageId) {
+        history.pushState({ page: pageId }, "", "#" + pageId);
+    }
+
+    // Close mobile navbar
+    const menu = document.getElementById("menu");
+
+    if (menu.classList.contains("show")) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    }
+
+    // Return to top
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
+    // Refresh AOS
+    if (typeof AOS !== "undefined") {
+        AOS.refreshHard();
+    }
+}
+
+// Browser Back and Forward
+window.addEventListener("popstate", function(event) {
+    const pageId = event.state && event.state.page
+        ? event.state.page
+        : location.hash.substring(1) || "home";
+
+    showPage(pageId, false);
+});
+
+// Load correct page on refresh or first visit
+window.addEventListener("DOMContentLoaded", function() {
+    const pageId = location.hash.substring(1) || "home";
+    showPage(pageId, false);
+});
+
+// Demo contact form
+function sendEnquiry(event) {
+    event.preventDefault();
+    alert("Thank you! Your enquiry has been submitted successfully in this demo.");
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
